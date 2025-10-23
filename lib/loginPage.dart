@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:form_field_validator/form_field_validator.dart';
 
 class LoginPage extends StatefulWidget {
-  const LoginPage({Key key}) : super(key: key);
+  const LoginPage({Key? key}) : super(key: key);
 
   @override
   _LoginPageState createState() => _LoginPageState();
@@ -144,12 +144,12 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         child: TextFormField(
                           validator: (val) {
-                            if (val.isEmpty) {
+                            if (val == null || (val?.isEmpty ?? false)) {
                               return "Required";
                             }
                             return MatchValidator(
                                     errorText: "Passwords don't match")
-                                .validateMatch(val, _passwordController.text);
+                                .validateMatch(val!, _passwordController.text);
                           },
                           obscureText: obscure,
                           cursorColor: Colors.black,
@@ -176,7 +176,7 @@ class _LoginPageState extends State<LoginPage> {
                             ),
                           ),
                           onPressed: () {
-                            if (_formKey.currentState.validate()) {
+                            if (_formKey!.currentState?.validate() ?? false) {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   backgroundColor: Colors.white,
